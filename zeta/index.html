@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080912">
+  <meta name="description" content="Zeta is an open-source music player for Windows, macOS, Linux, and Android.">
+  <title>Zeta — An open-source music player</title>
+  <link rel="icon" href="./assets/zeta.png" type="image/png">
+  <link rel="stylesheet" href="./zeta.css?v=launch">
+  <script type="importmap">{"imports":{"three":"./vendor/three-r187.js"}}</script>
+  <script type="module" src="./walkthrough.js?v=launch"></script>
+  <script type="module" src="./downloads.js?v=fork"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="wordmark" href="#top"><img src="./assets/zeta.png" width="28" height="28" alt=""> Zeta</a>
+    <nav aria-label="Main navigation">
+      <a class="button small" href="#download">Download <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="top">
+    <section id="player" class="film" aria-label="Explore Zeta">
+      <div class="seekpoints" aria-hidden="true"><i data-stop="search"></i><i data-stop="library"></i><i data-stop="wayship"></i></div>
+      <div class="screen">
+        <canvas id="world" aria-hidden="true" role="presentation"></canvas>
+        <div class="shade" aria-hidden="true"></div>
+        <article class="scene opening">
+          <div class="copy">
+            <h1>Zeta<span>.</span></h1>
+            <p>An open-source music player for<br class="wide"> your computer and phone.</p>
+            <a class="scroll-cue" href="#search"><span aria-hidden="true">↓</span> Scroll to explore</a>
+          </div>
+        </article>
+        <article class="scene" id="search" data-chapter="search">
+          <div class="copy">
+            <h2>Find your sound.</h2>
+            <p>Search YouTube Music or JioSaavn, play your local files, and queue what’s next.</p>
+          </div>
+        </article>
+        <article class="scene" id="library" data-chapter="library">
+          <div class="copy">
+            <h2>Keep your library.</h2>
+            <p>Download tracks for offline listening. Move playlists and listening history with a Zeta backup.</p>
+          </div>
+        </article>
+        <article class="scene" id="wayship" data-chapter="wayship">
+          <div class="copy">
+            <h2>Pick up on<br>another device.</h2>
+            <p>Use Wayship to connect your phone and computer. Control playback from one device while the other keeps playing.</p>
+          </div>
+        </article>
+        <nav class="chapter-rail" aria-label="Explore chapters">
+          <a href="#top" aria-current="step">Intro</a>
+          <a href="#search">Search</a>
+          <a href="#library">Library</a>
+          <a href="#wayship">Wayship</a>
+          <a href="#download">Downloads</a>
+        </nav>
+        <div class="playhead" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="download" class="download" aria-labelledby="download-title" data-release-version="0.6.4">
+      <div class="wrap downloads-inner">
+        <div class="download-heading">
+          <p id="release-info">Release v0.6.4</p>
+          <h2 id="download-title">Get Zeta<span>.</span></h2>
+          <div class="release-links">
+            <a id="release-link" href="https://github.com/gammadevv/z3/releases/tag/v0.6.4">Release notes <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/gammadevv/z3/releases">All releases <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="download-panel">
+          <div class="platform-picker" role="group" aria-label="Choose your platform">
+            <button type="button" data-platform="windows" aria-pressed="false">Windows</button>
+            <button type="button" data-platform="mac" aria-pressed="false">macOS</button>
+            <button type="button" data-platform="linux" aria-pressed="true">Linux</button>
+            <button type="button" data-platform="android" aria-pressed="false">Android</button>
+          </div>
+          <div class="platform-content" aria-live="polite">
+            <p class="platform-name" id="package-platform">Linux</p>
+            <div id="packages" class="packages">
+              <a class="package-link" href="https://github.com/gammadevv/z3/releases/download/v0.6.4/Zeta-0.6.4-linux-x86_64.AppImage">
+                <span class="package-info">AppImage <small>Standalone app</small></span>
+                <span class="package-arrow" aria-hidden="true">↓</span>
+              </a>
+              <a class="package-link" href="https://github.com/gammadevv/z3/releases/download/v0.6.4/Zeta-0.6.4-linux-amd64.deb">
+                <span class="package-info">Debian package <small>Debian and Ubuntu</small></span>
+                <span class="package-arrow" aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <p id="package-help">For 64-bit Linux. Make the AppImage executable before opening it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <a class="wordmark" href="#top">Back to the start ↑</a>
+    <a href="https://github.com/gammadevv/z3">Source ↗</a>
+    <a href="https://github.com/gammadevv/z3/issues">Report an issue ↗</a>
+  </footer>
+</body>
+</html>

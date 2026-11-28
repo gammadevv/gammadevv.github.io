@@ -1,0 +1,8 @@
+Rock Face
+https://polyhaven.com/a/rock_face
+
+Rock Ground
+https://polyhaven.com/a/rock_ground
+
+Both sets are distributed by Poly Haven under CC0. The preview uses resized
+diffuse, OpenGL normal, and roughness maps.
