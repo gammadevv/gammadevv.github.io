@@ -83,7 +83,7 @@ const canvas = document.querySelector('canvas')
 const embedded = window.parent !== window
 document.querySelector('footer').hidden = embedded
 const options = new URLSearchParams(location.search)
-const style = ({alpine:0, aurora:1, orbit:2, classic:3})[options.get('style')] ?? 2
+const style = ({alpine:0, aurora:1, orbit:2, classic:3})[options.get('style')] ?? 0
 const latitude = 51.5, longitude = 0.1
 const signal = state => {
     if (embedded) parent.postMessage({type:'wayship:background', state}, '*')
