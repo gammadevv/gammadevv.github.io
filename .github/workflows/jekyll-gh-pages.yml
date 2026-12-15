@@ -8,6 +8,8 @@ on:
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  schedule:
+    - cron: "13,43 * * * *"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -22,8 +24,62 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # No repository checkout, external actions or artifacts in the secret-bearing job.
+  weather:
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 2
+    outputs:
+      effect: ${{ steps.sky.outputs.effect }}
+      changed: ${{ steps.sky.outputs.changed }}
+    steps:
+      - id: sky
+        name: Select a public landscape preset
+        env:
+          STATION: ${{ secrets.EVERGREEN_STATION }}
+        run: |
+          node --input-type=module <<'JS'
+          import { appendFileSync } from 'node:fs'
+          const effects = ['clear','partly','cloudy','fog','drizzle','rain','snow']
+          async function read(url) {
+            const r = await fetch(url, {redirect: 'error', signal: AbortSignal.timeout(12000)})
+            if (!r.ok) throw Error()
+            return r.json()
+          }
+          async function forecast() {
+            const [lat, lon] = JSON.parse(process.env.STATION)
+            if (![lat,lon].every(Number.isFinite) || Math.abs(lat)>90 || Math.abs(lon)>180) throw Error()
+            const url = new URL('https://api.open-meteo.com/v1/forecast')
+            url.search = new URLSearchParams({latitude:lat, longitude:lon, current:'weather_code,cloud_cover', forecast_days:1})
+            const {weather_code:code, cloud_cover:cloud} = (await read(url)).current
+            if (!Number.isInteger(code) || !Number.isFinite(cloud)) throw Error()
+            if ([71,73,75,77,85,86].includes(code)) return 'snow'
+            if ([45,48].includes(code)) return 'fog'
+            if (code>=60) return 'rain'
+            if (code>=51) return 'drizzle'
+            return cloud>=75 ? 'cloudy' : cloud>=25 ? 'partly' : 'clear'
+          }
+          let previous, effect
+          try {
+            const published = await read('https://gamma.c00l.site/evergreen/weather.json')
+            if (effects.includes(published.effect)) previous = published.effect
+          } catch {}
+          for (let i=0; i<2 && !effect; i++) {
+            try { effect = await forecast() } catch {}
+          }
+          // Never print an exception, URL, or forecast response.
+          if (!effect) {
+            console.log('::warning::Forecast unavailable; keeping the last known scene.')
+            effect = previous || 'partly'
+          }
+          if (!effects.includes(effect)) process.exit(1)
+          appendFileSync(process.env.GITHUB_OUTPUT, `effect=${effect}\nchanged=${effect!==previous}\n`)
+          JS
+
   # Build job
   build:
+    needs: weather
+    if: github.event_name != 'schedule' || needs.weather.outputs.changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -35,6 +91,15 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - name: Publish only the weather preset
+        env:
+          EFFECT: ${{ needs.weather.outputs.effect }}
+        run: |
+          case "$EFFECT" in
+            clear|partly|cloudy|fog|drizzle|rain|snow) ;;
+            *) exit 1 ;;
+          esac
+          printf '{"effect":"%s"}\n' "$EFFECT" > _site/evergreen/weather.json
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
