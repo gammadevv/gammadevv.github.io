@@ -86,11 +86,6 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./
-          destination: ./_site
       - name: Publish only the weather preset
         env:
           EFFECT: ${{ needs.weather.outputs.effect }}
@@ -99,7 +94,12 @@ jobs:
             clear|partly|cloudy|fog|drizzle|rain|snow) ;;
             *) exit 1 ;;
           esac
-          printf '{"effect":"%s"}\n' "$EFFECT" > _site/evergreen/weather.json
+          printf '{"effect":"%s"}\n' "$EFFECT" > evergreen/weather.json
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
