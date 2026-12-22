@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#080912">
-  <meta name="description" content="Zeta is an open-source music player for Windows, macOS, Linux, and Android.">
+  <meta name="description" content="Zeta is an open-source music player for Windows, macOS, Linux, Android, and iOS.">
   <title>Zeta — An open-source music player</title>
   <link rel="icon" href="./assets/zeta.png" type="image/png">
-  <link rel="stylesheet" href="./zeta.css?v=launch">
+  <link rel="stylesheet" href="./zeta.css?v=ios?v=launch">
   <script type="importmap">{"imports":{"three":"./vendor/three-r187.js"}}</script>
   <script type="module" src="./walkthrough.js?v=launch"></script>
-  <script type="module" src="./downloads.js?v=latest"></script>
+  <script type="module" src="./downloads.js?v=ios"></script>
 </head>
 <body>
   <header class="bar">
@@ -78,6 +78,7 @@
             <button type="button" data-platform="mac" aria-pressed="false">macOS</button>
             <button type="button" data-platform="linux" aria-pressed="true">Linux</button>
             <button type="button" data-platform="android" aria-pressed="false">Android</button>
+            <button type="button" data-platform="ios" aria-pressed="false">iPhone</button>
           </div>
           <div class="platform-content" aria-live="polite">
             <p class="platform-name" id="package-platform">Linux</p>

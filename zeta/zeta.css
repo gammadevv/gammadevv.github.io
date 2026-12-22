@@ -100,7 +100,7 @@ h1, h2, p, figure { margin: 0; }
 #release-info { display: inline-flex; align-items: center; gap: .55rem; padding: .32rem .68rem; border: 1px solid #8599dc5c; background: #111829c9; color: #dce3ff; font-size: .76rem; border-radius: 99px; }
 #release-info::before { content: ""; width: .38rem; height: .38rem; border-radius: 50%; background: var(--accent); }
 .download-panel { border: 1px solid #6273ad7d; border-radius: .75rem; background: linear-gradient(147deg, #1a223b, #111526 82%); box-shadow: 0 1.7rem 4rem #06081278; }
-.platform-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; padding: .4rem; border-bottom: 1px solid #6273ad4d; background: #0d112168; }
+.platform-picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .25rem; padding: .4rem; border-bottom: 1px solid #6273ad4d; background: #0d112168; }
 .platform-picker button { color: #b9c2df; border: 1px solid transparent; background: transparent; min-height: 2.5rem; padding: .25rem .1rem; border-radius: .35rem; font-size: clamp(.75rem, 1.5vw, .86rem); }
 .platform-picker button[aria-pressed="true"] { color: #f3f5ff; border-color: #8094d477; background: #293650; }
 .platform-picker button:hover { color: var(--white); }

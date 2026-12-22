@@ -1,6 +1,8 @@
 const repo = 'gammadevv/z3';
 const releasesUrl = `https://github.com/${repo}/releases`;
 const latestUrl = `${releasesUrl}/latest`;
+const firstIOSRelease = `${releasesUrl}/tag/ios-v0.6.13`;
+const firstIOSDownload = `${releasesUrl}/download/ios-v0.6.13/Zeta-iOS-Unsigned.ipa`;
 const platforms = {
   windows: {
     label: 'Windows',
@@ -27,6 +29,11 @@ const platforms = {
     ],
     hint: 'For 64-bit Linux. Make the AppImage executable before opening it.',
   },
+  ios: {
+    label: 'iPhone',
+    options: [['iPhone IPA', 'Zeta-{v}-ios-unsigned.ipa', 'Unsigned · iOS 15 or later']],
+    hint: 'Sign and install the IPA with a sideloading tool such as AltStore Classic. A free Apple account needs to refresh the app every seven days.',
+  },
   android: {
     label: 'Android',
     options: [['Android APK', 'Zeta-{v}-android.apk', 'Install on your phone']],
@@ -41,7 +48,9 @@ const releaseLink = document.querySelector('#release-link');
 const packageHelp = document.querySelector('#package-help');
 const packagePlatform = document.querySelector('#package-platform');
 const device = navigator.userAgentData?.platform || navigator.userAgent;
-let selected = /android/i.test(device) ? 'android' : /windows/i.test(device) ? 'windows' : /mac/i.test(device) ? 'mac' : 'linux';
+const isiPhone = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+  || (/Mac/i.test(device) && navigator.maxTouchPoints > 1);
+let selected = isiPhone ? 'ios' : /android/i.test(device) ? 'android' : /windows/i.test(device) ? 'windows' : /mac/i.test(device) ? 'mac' : 'linux';
 let release = null;
 
 function packageLink(label, description, href, symbol) {
@@ -73,6 +82,13 @@ function render() {
     const asset = release.assets.get(name);
     return asset ? [packageLink(nameLabel, description, asset, '↓')] : [];
   }) : [];
+  if (selected === 'ios' && !links.length) {
+    releaseInfo.textContent = 'Release ios-v0.6.13';
+    releaseLink.href = firstIOSRelease;
+    packageHelp.textContent = hint;
+    packageList.replaceChildren(packageLink('iPhone IPA', 'Unsigned · iOS 15 or later', firstIOSDownload, '↓'));
+    return;
+  }
   if (links.length) {
     packageHelp.textContent = hint;
     packageList.replaceChildren(...links);
