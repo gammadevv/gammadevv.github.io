@@ -1,8 +1,6 @@
 const repo = 'gammadevv/z3';
 const releasesUrl = `https://github.com/${repo}/releases`;
 const latestUrl = `${releasesUrl}/latest`;
-const firstIOSRelease = `${releasesUrl}/tag/ios-v0.6.13`;
-const firstIOSDownload = `${releasesUrl}/download/ios-v0.6.13/Zeta-iOS-Unsigned.ipa`;
 const platforms = {
   windows: {
     label: 'Windows',
@@ -83,10 +81,8 @@ function render() {
     return asset ? [packageLink(nameLabel, description, asset, '↓')] : [];
   }) : [];
   if (selected === 'ios' && !links.length) {
-    releaseInfo.textContent = 'Release ios-v0.6.13';
-    releaseLink.href = firstIOSRelease;
-    packageHelp.textContent = hint;
-    packageList.replaceChildren(packageLink('iPhone IPA', 'Unsigned · iOS 15 or later', firstIOSDownload, '↓'));
+    packageHelp.textContent = 'The iPhone package will appear here when the unified release is published.';
+    packageList.replaceChildren(packageLink('GitHub releases', 'Check for the iPhone package', releasesUrl, '↗'));
     return;
   }
   if (links.length) {
